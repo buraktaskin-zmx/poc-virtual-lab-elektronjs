@@ -1,0 +1,62 @@
+{
+  "name": "virtual-tool-lab",
+  "version": "1.0.0",
+  "description": "Virtual Tool Lab - Otomatik giriş yapabilen izole tarayıcı araçları",
+  "main": "main.js",
+  "author": "Sizin Adınız",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "encrypt": "node tools/encrypt.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.virtualtoollab.app",
+    "productName": "Virtual Tool Lab",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "js/**/*",
+      "css/**/*",
+      "!.secret-key",
+      "!credentials.enc",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "tools",
+        "to": "tools",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Virtual Tool Lab"
+    }
+  }
+}

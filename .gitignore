@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+out/
+build/
+*.exe
+*.dmg
+*.AppImage
